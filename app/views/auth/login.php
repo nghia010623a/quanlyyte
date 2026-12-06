@@ -257,7 +257,7 @@ label {
     <?php endif; ?>
 
     <!-- FORM -->
-    <form method="POST">
+    <form method="POST" action="<?= htmlspecialchars(app_url('/login')) ?>">
 
         <label for="username">Tài khoản</label>
         <div class="input-wrapper">

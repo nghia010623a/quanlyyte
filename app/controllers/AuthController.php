@@ -37,9 +37,9 @@ class AuthController {
 
                 // ===== PHÂN QUYỀN =====
                 if ($user['role'] == 'admin') {
-                    header("Location: /quanlyphongyte/public/admin/dashboard");
+                    header("Location: " . app_url('/admin/dashboard'));
                 } else {
-                    header("Location: /quanlyphongyte/public/staff/home");
+                    header("Location: " . app_url('/staff/home'));
                 }
 
                 exit();
@@ -60,7 +60,7 @@ class AuthController {
 
         session_destroy();
 
-        header("Location: /quanlyphongyte/public/login");
+        header("Location: " . app_url('/login'));
         exit();
     }
 }
