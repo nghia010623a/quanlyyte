@@ -360,7 +360,7 @@ button:active {
 
     <div class="sidebar-logo">
         <div class="logo-circle">
-            <img src="/quanlyphongyte/public/assets/img/logo_hvnh.png" alt="HVNH Logo">
+            <img src="<?= htmlspecialchars($GLOBALS['asset_base_url'] ?? '/quanlyphongyte/public') ?>/assets/img/logo_hvnh.png" alt="HVNH Logo">
         </div>
         <span>Phòng Y Tế</span>
     </div>

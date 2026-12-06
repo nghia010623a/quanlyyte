@@ -5,7 +5,12 @@ class Staff {
 
     public function __construct()
     {
-        $this->conn = new mysqli("localhost","root","","qlphongyte");
+        if (isset($GLOBALS['conn']) && $GLOBALS['conn'] instanceof mysqli) {
+            $this->conn = $GLOBALS['conn'];
+        } else {
+            require_once __DIR__ . '/../../config/database.php';
+            $this->conn = $GLOBALS['conn'];
+        }
 
         if ($this->conn->connect_error) {
             die("DB error: " . $this->conn->connect_error);

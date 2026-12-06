@@ -24,7 +24,8 @@ class StaffController
         fgetcsv($handle);
 
     
-        $conn = mysqli_connect("localhost", "root", "", "qlphongyte");
+        require_once __DIR__ . '/../../config/database.php';
+        $conn = $GLOBALS['conn'];
         if (!$conn) {
             die("Kết nối DB thất bại");
         }

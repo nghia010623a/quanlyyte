@@ -1,11 +1,11 @@
 <?php
-require_once "../config/database.php";
+require_once __DIR__ . '/../../config/database.php';
 
 class MedicalReport {
     private $conn;
 
     public function __construct() {
-        $this->conn = mysqli_connect("localhost","root","","qlphongyte");
+        $this->conn = $GLOBALS['conn'];
     }
 
     // Lấy tất cả

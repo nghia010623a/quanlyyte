@@ -9,7 +9,7 @@ if (session_status() === PHP_SESSION_NONE) {
     <meta charset="UTF-8">
     <title>Dashboard Admin</title>
 
-    <link rel="stylesheet" href="/quanlyphongyte/public/assets/css/admin.css">
+    <link rel="stylesheet" href="<?= htmlspecialchars($GLOBALS['asset_base_url'] ?? '/quanlyphongyte/public') ?>/assets/css/admin.css?v=<?= filemtime(__DIR__ . '/../../../public/assets/css/admin.css') ?>">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 </head>
 
@@ -21,7 +21,7 @@ if (session_status() === PHP_SESSION_NONE) {
     <aside class="sidebar">
 
         <div class="logo">
-            <img src="/quanlyphongyte/public/assets/img/logo_hvnh.png">
+            <img src="<?= htmlspecialchars($GLOBALS['asset_base_url'] ?? '/quanlyphongyte/public') ?>/assets/img/logo_hvnh.png">
             <h3>PHÒNG Y TẾ HVNH</h3>
         </div>
 

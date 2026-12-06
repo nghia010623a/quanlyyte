@@ -4,17 +4,23 @@ class AdminController
 {
     private $conn;
 
-    public function __construct()
+    public function __construct(?mysqli $conn = null)
     {
-        $this->conn = mysqli_connect("localhost", "root", "", "qlphongyte");
+        if ($conn instanceof mysqli) {
+            $this->conn = $conn;
+        } elseif (isset($GLOBALS['conn']) && $GLOBALS['conn'] instanceof mysqli) {
+            $this->conn = $GLOBALS['conn'];
+        } else {
+            require_once __DIR__ . '/../../config/database.php';
+            $this->conn = $GLOBALS['conn'];
+        }
 
         if (!$this->conn) {
-            die("Kết nối CSDL thất bại: " . mysqli_connect_error());
+            die("Kết nối CSDL thất bại");
         }
 
         mysqli_set_charset($this->conn, "utf8mb4");
     }
-
     // IMPORt
     public function import()
 {

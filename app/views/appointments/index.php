@@ -1,5 +1,6 @@
 <?php
-$conn = mysqli_connect("localhost", "root", "", "qlphongyte");
+require_once __DIR__ . '/../../../config/database.php';
+$conn = $GLOBALS['conn'];
 
 date_default_timezone_set('Asia/Ho_Chi_Minh');
 $today = date('Y-m-d');
@@ -609,7 +610,7 @@ tr:hover td {
 
     <div class="sidebar-logo">
         <div class="logo-circle">
-            <img src="/quanlyphongyte/public/assets/img/logo_hvnh.png" alt="HVNH Logo">
+            <img src="<?= htmlspecialchars($GLOBALS['asset_base_url'] ?? '/quanlyphongyte/public') ?>/assets/img/logo_hvnh.png" alt="HVNH Logo">
         </div>
         <span>Phòng Y Tế</span>
     </div>

@@ -9,7 +9,7 @@ if (session_status() === PHP_SESSION_NONE) session_start();
 <meta charset="UTF-8">
 <title>Quản lý thuốc</title>
 
-<link rel="stylesheet" href="/quanlyphongyte/public/assets/css/admin.css">
+<link rel="stylesheet" href="<?= htmlspecialchars($GLOBALS['asset_base_url'] ?? '/quanlyphongyte/public') ?>/assets/css/admin.css?v=<?= filemtime(__DIR__ . '/../../../public/assets/css/admin.css') ?>">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

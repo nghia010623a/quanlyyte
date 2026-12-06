@@ -5,7 +5,7 @@
     <title>Lịch sử chỉnh sửa bệnh án</title>
 
     <link rel="stylesheet"
-          href="/quanlyphongyte/public/assets/css/admin.css">
+          href="<?= htmlspecialchars($GLOBALS['asset_base_url'] ?? '/quanlyphongyte/public') ?>/assets/css/admin.css?v=<?= filemtime(__DIR__ . '/../../../public/assets/css/admin.css') ?>">
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">

@@ -12,7 +12,8 @@ class AppointmentController {
 
         $appointments = [];
 
-        $conn = mysqli_connect("localhost","root","","qlphongyte");
+        require_once __DIR__ . '/../../config/database.php';
+        $conn = $GLOBALS['conn'];
 
         $now = date('Y-m-d H:i:s');
 
@@ -98,7 +99,8 @@ class AppointmentController {
         $id = $_GET['id'];
         $status = $_GET['status'];
 
-        $conn = mysqli_connect("localhost","root","","qlphongyte");
+        require_once __DIR__ . '/../../config/database.php';
+        $conn = $GLOBALS['conn'];
 
         mysqli_query($conn,
             "UPDATE appointments 

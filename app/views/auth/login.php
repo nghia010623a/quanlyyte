@@ -242,7 +242,7 @@ label {
     <!-- HEADER & LOGO -->
     <div class="header">
         <div class="logo-container">
-            <img src="/quanlyphongyte/public/assets/img/logo_hvnh.png" class="logo-img" alt="Logo HVNH">
+            <img src="<?= htmlspecialchars($GLOBALS['asset_base_url'] ?? '/quanlyphongyte/public') ?>/assets/img/logo_hvnh.png" class="logo-img" alt="Logo HVNH">
         </div>
         <h2>ĐĂNG NHẬP HỆ THỐNG</h2>
         <p class="sub-title">Quản lý phòng y tế</p>

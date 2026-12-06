@@ -1,34 +1,47 @@
 <?php
-require_once "../config/database.php";
+class User
+{
+    private mysqli $conn;
 
-class User {
-
-    private $conn;
-
-    public function __construct() {
-        $this->conn = mysqli_connect("localhost","root","","qlphongyte");
-        mysqli_set_charset($this->conn, "utf8mb4");
+    public function __construct(?mysqli $conn = null)
+    {
+        if ($conn instanceof mysqli) {
+            $this->conn = $conn;
+        } elseif (isset($GLOBALS['conn']) && $GLOBALS['conn'] instanceof mysqli) {
+            $this->conn = $GLOBALS['conn'];
+        } else {
+            require_once __DIR__ . '/../../config/database.php';
+            /** @var mysqli $conn */
+            $this->conn = $conn;
+        }
     }
 
-    public function checkLogin($username, $password) {
+    public function checkLogin(string $username, string $password): mysqli_result|bool
+    {
+        $sql = "
+            SELECT 
+                u.user_id,
+                u.username,
+                u.role,
+                u.staff_id,
+                s.staff_name,
+                s.position
+            FROM users u
+            LEFT JOIN staff s 
+                ON u.staff_id = s.staff_id
+            WHERE u.username = ?
+              AND u.password = ?
+            LIMIT 1
+        ";
 
-    $sql = "
-        SELECT 
-            u.user_id,
-            u.username,
-            u.role,
-            u.staff_id,
-            s.staff_name,
-            s.position
-        FROM users u
-        LEFT JOIN staff s 
-            ON u.staff_id = s.staff_id
-        WHERE u.username = '$username'
-        AND u.password = '$password'
-        LIMIT 1
-    ";
+        $stmt = $this->conn->prepare($sql);
+        if (!$stmt) {
+            return false;
+        }
 
-    return mysqli_query($this->conn, $sql);
+        $stmt->bind_param("ss", $username, $password);
+        $stmt->execute();
+
+        return $stmt->get_result();
+    }
 }
-}
-?>

@@ -5,11 +5,14 @@ class Appointment {
     private $conn;
 
     public function __construct() {
-        $this->conn = mysqli_connect("localhost", "root", "", "qlphongyte");
-
-        if (!$this->conn) {
-            die("Kết nối DB thất bại: " . mysqli_connect_error());
+        if (isset($GLOBALS['conn']) && $GLOBALS['conn'] instanceof mysqli) {
+            $this->conn = $GLOBALS['conn'];
+        } else {
+            require_once __DIR__ . '/../../config/database.php';
+            $this->conn = $GLOBALS['conn'];
         }
+
+        mysqli_set_charset($this->conn, "utf8mb4");
     }
 
     // ===== TẠO LỊCH =====
